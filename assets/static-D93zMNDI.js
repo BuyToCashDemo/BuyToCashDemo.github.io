@@ -1,0 +1,1 @@
+import{t as e}from"./app-CSXglF5W.js";e();

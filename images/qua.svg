@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="#172D40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- hộp quà -->
+  <path d="M16 46H80V80Q80 86 74 86H22Q16 86 16 80Z" fill="#FF7265" />
+  <path d="M41 46H55V86H41Z" fill="#FFCF55" />
+  <!-- nắp hộp -->
+  <rect x="10" y="32" width="76" height="16" rx="5" fill="#FF7265" />
+  <path d="M41 32H55V48H41Z" fill="#FFCF55" />
+  <!-- nơ -->
+  <path d="M48 32Q22 32 24 18 28 6 40 16 47 23 48 32Z" fill="#FFCF55" />
+  <path d="M48 32Q74 32 72 18 68 6 56 16 49 23 48 32Z" fill="#FFCF55" />
+</svg>

@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Dán Link sản phẩm để kiểm tra mức hoàn tiền dự kiến trước khi mua. Bản xem thử giao diện." />
+    <title>BuyToCash | Mua sắm hoàn tiền</title>
+    <link rel="icon" href="/images/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-C-8AWOqR.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/app-CSXglF5W.js">
+    <link rel="modulepreload" crossorigin href="/assets/product-link-KC0KQDka.js">
+    <link rel="stylesheet" crossorigin href="/assets/app-CCws3jJM.css">
+  </head>
+
+  <body id="trang-chu" class="pb-[calc(80px+env(safe-area-inset-bottom))] antialiased sm:pb-0">
+    <!-- Đầu trang, dùng chung cho mọi trang -->
+<header class="sticky top-0 z-40 border-b border-border bg-surface">
+  <div class="page flex h-16 items-center justify-between gap-2 lg:h-[72px]">
+    <!-- Chữ tạm thời, chờ logo chính thức -->
+    <a href="/" class="flex min-h-11 items-center font-display text-[26px] font-extrabold">Buy<span class="text-action">To</span>Cash</a>
+
+    <!-- Chỉ để các trang riêng. Ô dán Link, Mã giảm giá, Flash Sale nằm trong trang chủ, Rút tiền nằm trong Số dư nên không đưa lên đây -->
+    <nav aria-label="Điều hướng chính" class="hidden sm:flex lg:gap-1">
+      <a href="/" class="nav-link">Trang chủ</a>
+      <a href="/pages/account/orders.html" class="nav-link">Đơn hàng</a>
+      <a href="/pages/account/balance.html" class="nav-link">Số dư</a>
+      <a href="/pages/info/guide.html" class="nav-link">Hướng dẫn</a>
+    </nav>
+
+    <a id="header-account" href="/pages/auth/login.html" class="button-soft min-w-11 max-lg:px-0" aria-label="Đăng nhập">
+      <i data-lucide="user-round"></i> <span class="hidden lg:inline">Đăng nhập</span>
+    </a>
+    <!-- Thay cho nút Đăng nhập khi đã vào tài khoản -->
+    <details id="account-menu" class="account-menu" hidden>
+      <summary><span class="account-avatar" data-account="letter" aria-hidden="true"></span> <span class="max-w-36 truncate text-small font-semibold max-lg:sr-only" data-account="name"></span> <i data-lucide="chevron-down"></i></summary>
+      <div class="account-menu-list">
+        <div class="account-menu-head">
+          <span class="account-avatar" data-account="letter" aria-hidden="true"></span>
+          <p class="min-w-0"><strong class="block truncate font-semibold" data-account="name"></strong> <span class="text-caption text-muted">Rút được <span class="font-semibold text-success" data-account="balance"></span></span></p>
+        </div>
+        <a href="/pages/account/profile.html"><i data-lucide="user-round"></i> Thông tin cá nhân</a>
+        <a href="/pages/account/notifications.html"><i data-lucide="bell"></i> Thông báo</a>
+        <a href="/pages/account/create-link.html"><i data-lucide="link-2"></i> Link đã tạo</a>
+        <a href="/pages/account/withdraw.html"><i data-lucide="banknote"></i> Rút tiền</a>
+        <a href="/pages/account/balance.html#lich-su"><i data-lucide="arrow-left-right"></i> Biến động số dư</a>
+        <a href="/pages/info/contact.html"><i data-lucide="life-buoy"></i> Hỗ trợ</a>
+        <button id="sign-out" type="button"><i data-lucide="log-out"></i> Đăng xuất</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+    <main class="page space-y-4 py-4 sm:py-6 lg:space-y-6">
+      <!-- ==================== BANNER + KIỂM TRA HOÀN TIỀN ==================== -->
+      <div id="banner" class="relative grid gap-4 overflow-clip rounded-hero bg-brand p-3 shadow-raised sm:p-6 lg:grid-cols-[1fr_400px] lg:gap-8 lg:p-8 xl:grid-cols-[1fr_480px]">
+        <div class="rays" aria-hidden="true"></div>
+        <div class="hill" aria-hidden="true"></div>
+
+        <!-- Bên trái: lời giới thiệu, lợi ích và nhân vật túi -->
+        <section aria-labelledby="banner-title" class="relative flex min-w-0 flex-col px-2 py-2 sm:pb-1 lg:p-0">
+          <div class="relative z-10">
+            <h1 id="banner-title" class="sticker-title xl:text-[clamp(71px,5.6vw,82px)]"><span>Đừng vội chốt đơn,</span> <span class="sticker-pop">xem tiền hoàn đã!</span></h1>
+            <p class="mt-4 hidden font-medium lg:block">Mua trên sàn như bình thường. Đơn được xác nhận, tiền hoàn vào số dư của bạn.</p>
+          </div>
+
+          <div class="mt-auto items-end gap-4 sm:grid sm:grid-cols-2 sm:pt-5 lg:max-xl:grid-cols-1 xl:grid-cols-[auto_1fr] xl:gap-2">
+            <div class="relative z-10 hidden sm:block lg:self-center">
+              <ul class="benefits">
+                <li class="benefit is-yellow"><i data-lucide="search-check"></i> <span><strong>Xem mức hoàn trước</strong> không cần tài khoản</span></li>
+                <li class="benefit is-coral"><i data-lucide="shopping-cart"></i> <span><strong>Mua thẳng trên sàn</strong> như bạn vẫn làm</span></li>
+                <li class="benefit is-blue"><i data-lucide="list-checks"></i> <span><strong>Theo dõi từng đơn</strong> rõ tiền nào rút được</span></li>
+              </ul>
+              <a href="#cach-hoat-dong" class="mt-4 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-input bg-white px-4 max-xl:text-small lg:max-xl:hidden xl:mt-6 font-semibold text-action hover:text-action-hover">
+                Xem cách hoạt động <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Túi nói và đổi nét mặt theo ô kiểm tra Link, xem assets/js/pages/home/mascot.js -->
+            <div class="absolute inset-y-0 right-1 flex w-[38%] max-w-[180px] max-[380px]:w-[35%] items-center sm:relative sm:block sm:w-full sm:max-w-none" aria-hidden="true">
+              <img src="/images/ma-giam-gia.svg" alt="" class="sticker top-3 left-0 -rotate-12" />
+              <img src="/images/don-hang.svg" alt="" class="sticker -top-3 right-0 rotate-12" />
+              <p id="bag-says" class="bubble">Dán Link vào đây nhé!</p>
+              <div class="scene mx-auto w-full max-w-[230px] lg:max-w-[330px] xl:max-w-[420px]">
+              <div id="scene" class="scene-inner" data-mood="happy">
+                <!-- Lớp 1: mũi tên quay lại -->
+                <svg class="layer-arrow" viewBox="0 0 320 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="162" cy="288" rx="104" ry="10" class="fill-action" opacity=".5" />
+                  <g class="stroke-text">
+                    <path class="arrow-line" pathLength="1" d="M58 214A118 118 0 1 1 262 214" stroke-width="34" />
+                    <path class="arrow-head fill-text" d="M22 196 100 188 66 250Z" stroke-width="20" />
+                  </g>
+                  <g class="stroke-white">
+                    <path class="arrow-line" pathLength="1" d="M58 214A118 118 0 1 1 262 214" stroke-width="24" />
+                    <path class="arrow-head fill-white" d="M22 196 100 188 66 250Z" stroke-width="10" />
+                  </g>
+                </svg>
+                <!-- Lớp 2: đồng xu rơi vào túi, chỉ thấy khi hoạt cảnh chạy -->
+                <svg class="layer-drop" viewBox="0 0 320 300">
+                  <circle class="falling fill-yellow stroke-text" cx="146" cy="130" r="16" stroke-width="5" />
+                  <circle class="falling falling-2 fill-coral stroke-text" cx="172" cy="130" r="16" stroke-width="5" />
+                </svg>
+                <!-- Lớp 3: nhân vật túi mua sắm -->
+                <svg class="layer-bag" viewBox="0 0 320 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <g class="bag stroke-text" stroke-width="5">
+                    <!-- chân và giày -->
+                    <path d="M134 250v22M186 250v22" stroke-width="8" />
+                    <path d="M140 286h-28q0-16 18-16h10ZM180 286h28q0-16-18-16h-10Z" class="fill-coral" />
+                    <!-- tay -->
+                    <g class="arm">
+                      <path d="M98 192Q74 186 66 158" stroke-width="8" />
+                      <circle cx="65" cy="152" r="9" class="fill-yellow" />
+                    </g>
+                    <path d="M228 190Q250 184 256 156" stroke-width="8" />
+                    <circle cx="257" cy="150" r="9" class="fill-yellow" />
+                    <!-- thân túi -->
+                    <path d="M210 116 236 130 243 234 218 252Z" fill="color-mix(in srgb, var(--btc-color-yellow) 74%, var(--btc-color-coral))" />
+                    <path d="M104 116H212L222 240Q223 252 210 252H106Q93 252 94 240Z" class="fill-yellow" />
+                    <path d="M108 124H200" class="stroke-white" opacity=".7" />
+                    <!-- quai túi -->
+                    <path d="M132 142V104a26 26 0 0 1 52 0v38" stroke-width="17" />
+                    <path d="M132 142V104a26 26 0 0 1 52 0v38" class="stroke-coral" stroke-width="8" />
+                    <!-- má -->
+                    <g stroke="none" class="fill-coral" opacity=".75">
+                      <ellipse cx="118" cy="194" rx="9" ry="6" />
+                      <ellipse cx="200" cy="194" rx="9" ry="6" />
+                    </g>
+                    <!-- mặt vui -->
+                    <g class="face face-happy">
+                      <g stroke="none" class="fill-text"><ellipse cx="136" cy="174" rx="9" ry="11" /><ellipse cx="182" cy="174" rx="9" ry="11" /></g>
+                      <g stroke="none" class="fill-white"><circle cx="139" cy="170" r="3.500" /><circle cx="185" cy="170" r="3.500" /></g>
+                      <path d="M143 192H175Q174 216 159 216T143 192Z" class="fill-text" />
+                      <path d="M152 209q7-7 14 0" class="stroke-coral" stroke-width="6" />
+                    </g>
+                    <!-- mặt đang tìm: mắt nhìn sang ô nhập -->
+                    <g class="face face-think">
+                      <g class="fill-white" stroke-width="4"><circle cx="136" cy="173" r="12" /><circle cx="182" cy="173" r="12" /></g>
+                      <g stroke="none" class="fill-text"><circle cx="141" cy="172" r="6" /><circle cx="187" cy="172" r="6" /></g>
+                      <circle cx="160" cy="205" r="6" class="fill-text" />
+                    </g>
+                    <!-- mặt buồn -->
+                    <g class="face face-sad">
+                      <g stroke="none" class="fill-text"><ellipse cx="136" cy="178" rx="8" ry="9" /><ellipse cx="182" cy="178" rx="8" ry="9" /></g>
+                      <path d="M124 162 140 156M194 162 178 156" />
+                      <path d="M146 212q13-14 26 0" />
+                    </g>
+                  </g>
+                </svg>
+                <!-- Lớp 4: đồng xu và ngôi sao phía trước -->
+                <svg class="layer-coins pointer-events-none" viewBox="0 0 320 300" text-anchor="middle" font-weight="700" stroke-linejoin="round">
+                  <g class="coin">
+                    <circle cx="272" cy="238" r="29" class="fill-coral stroke-text" stroke-width="5" />
+                    <circle cx="272" cy="238" r="20" fill="none" class="stroke-white" stroke-width="3" opacity=".7" />
+                    <text x="272" y="248" font-size="27" class="fill-text">₫</text>
+                  </g>
+                  <g class="coin coin-2">
+                    <circle cx="276" cy="66" r="20" class="fill-blue stroke-text" stroke-width="5" />
+                    <text x="276" y="73" font-size="20" class="fill-text">₫</text>
+                  </g>
+                  <g class="fill-yellow stroke-text" stroke-width="4">
+                    <path class="sparkle" d="M36 60q4 16 20 20-16 4-20 20-4-16-20-20 16-4 20-20Z" />
+                    <path class="sparkle" d="M304 128q3 10 13 13-10 3-13 13-3-10-13-13 10-3 13-13Z" />
+                  </g>
+                </svg>
+              </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bên phải: ô kiểm tra Link -->
+        <section aria-labelledby="checker-title" class="checker panel relative z-10 flex min-w-0 flex-col rounded-card bg-surface">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="checker-title" class="text-section xl:text-hero">Kiểm tra hoàn tiền</h2>
+            <span class="rounded-pill bg-brand-soft px-3 py-1 text-caption font-semibold text-success">Không cần đăng nhập</span>
+          </div>
+
+          <!-- Tiến trình, js tự chuyển bước -->
+          <ol id="link-progress" class="progress">
+            <li aria-current="step">Dán Link</li>
+            <li>Xem mức hoàn</li>
+            <li>Mở sàn để mua</li>
+          </ol>
+
+          <form id="link-form" class="mt-4" novalidate>
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <label for="product-link" class="text-small font-semibold xl:text-body">Link sản phẩm</label>
+              <p class="flex gap-1.5"><span class="sr-only">Nhận Link của</span> <span class="platform-tag is-shopee">Shopee</span> <span class="platform-tag is-tiktok">TikTok Shop</span></p>
+            </div>
+            <div class="relative">
+              <i data-lucide="link-2" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"></i>
+              <input id="product-link" type="url" inputmode="url" autocomplete="off" placeholder="Dán Link tại đây" aria-describedby="link-error" class="btc-input w-full pr-14 pl-12 placeholder:text-muted aria-[invalid=true]:border-danger" />
+              <button id="link-paste" type="button" aria-label="Dán Link đã sao chép" title="Dán Link đã sao chép" class="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-small bg-yellow">
+                <i data-lucide="clipboard-paste"></i>
+              </button>
+            </div>
+            <button id="link-submit" type="submit" class="btc-button-primary button-main mt-4">
+              <span data-show="loading" class="inline-flex animate-spin" hidden><i data-lucide="loader-circle"></i></span>
+              <span id="link-submit-text">Kiểm tra ngay</span>
+            </button>
+          </form>
+
+          <!-- Khung kết quả: luôn giữ một chiều cao để trang không bị giật.
+               data-show ghi các trạng thái mà khối đó hiện ra -->
+          <div class="result" aria-live="polite">
+            <div id="link-error" data-show="error" class="result-box border-danger bg-danger-surface" role="alert" hidden>
+              <p class="flex items-center gap-2 font-semibold text-danger"><i data-lucide="circle-x"></i> Chưa đọc được Link</p>
+              <p id="link-error-text" class="mt-2 text-small"></p>
+              <p class="mt-2 text-small">Link đúng thường có dạng <span class="wrap-anywhere">https://tên-sàn/tên-sản-phẩm</span>.</p>
+              <button type="button" class="button-line mt-auto bg-white" data-dialog="link-guide">Xem cách lấy Link</button>
+            </div>
+
+            <div data-show="idle" class="result-box border-dashed">
+              <div class="-mt-2 flex items-center justify-between gap-2">
+                <p class="font-semibold">Bạn sẽ xem được</p>
+                <button id="link-sample" type="button" class="text-link">Thử Link mẫu</button>
+              </div>
+              <ul class="result-preview">
+                <li><i data-lucide="package"></i> <span><strong>Sản phẩm</strong> tên và sàn đang bán</span></li>
+                <li><i data-lucide="badge-percent"></i> <span><strong>Mức hoàn dự kiến</strong> nếu sàn được hỗ trợ</span></li>
+                <li><i data-lucide="clipboard-list"></i> <span><strong>Điều kiện</strong> để được nhận hoàn tiền</span></li>
+              </ul>
+            </div>
+
+            <div data-show="loading" class="result-box animate-pulse" hidden>
+              <p class="sr-only">Đang kiểm tra Link</p>
+              <div class="flex gap-3">
+                <div class="size-12 rounded-input bg-border"></div>
+                <div class="flex-1 space-y-2 py-1"><div class="h-4 w-1/3 rounded-pill bg-border"></div><div class="h-4 w-2/3 rounded-pill bg-border"></div></div>
+              </div>
+              <div class="mt-5 space-y-3"><div class="h-4 rounded-pill bg-border"></div><div class="h-4 rounded-pill bg-border"></div><div class="h-4 w-4/5 rounded-pill bg-border"></div></div>
+            </div>
+
+            <div data-show="unsupported" class="result-box border-warning bg-warning-surface" hidden>
+              <p class="flex items-center gap-2 font-semibold text-warning"><i data-lucide="triangle-alert"></i> Chưa hỗ trợ trang này</p>
+              <p class="mt-2 text-small wrap-anywhere">BuyToCash chưa kết nối với <strong id="link-host"></strong>, nên chưa tính được mức hoàn.</p>
+              <p class="mt-2 text-small">Nếu mua lúc này, đơn của bạn sẽ không được hoàn tiền.</p>
+              <button id="link-reset" type="button" class="button-line mt-auto bg-white">Thử Link khác</button>
+            </div>
+
+            <div data-show="found" class="result-box" hidden>
+              <div class="flex items-center gap-3">
+                <div class="grid size-12 shrink-0 place-items-center rounded-input bg-success-surface"><img src="/images/don-hang.svg" alt="" class="size-9" /></div>
+                <p class="min-w-0 flex-1"><span class="block text-small font-semibold text-success">Đã nhận ra sản phẩm</span> <strong id="found-name" class="line-clamp-2 font-semibold wrap-anywhere"></strong></p>
+              </div>
+              <dl class="result-rows">
+                <div><dt>Sàn bán</dt><dd id="found-platform"></dd></div>
+                <div><dt>Hoàn dự kiến</dt><dd>Chờ dữ liệu đối tác</dd></div>
+                <div><dt>Điều kiện</dt><dd>Đăng nhập và mua qua Link hoàn tiền</dd></div>
+              </dl>
+              <a href="/pages/account/create-link.html" class="mt-auto grid min-h-11 place-items-center rounded-input bg-brand-soft px-4 text-small font-semibold text-success">Tạo Link hoàn tiền</a>
+            </div>
+          </div>
+
+          <button type="button" class="text-link mt-2 self-start" data-dialog="link-guide"><i data-lucide="circle-question-mark" class="size-4"></i> Chưa biết cách lấy Link?</button>
+          <div class="mt-1 space-y-1 border-t border-border pt-3 text-small text-muted">
+            <p class="flex gap-2"><i data-lucide="info" class="mt-0.5 size-4"></i> Mức hoàn dự kiến chưa phải số dư có thể rút.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== THẺ TIỆN ÍCH ==================== -->
+      <section aria-label="Tiện ích" class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <a href="#ma-giam-gia" class="btc-surface quick-card is-yellow tilt">
+          <img src="/images/ma-giam-gia.svg" alt="" /> <span><strong>Mã giảm giá</strong><small>Xem mã đang có</small></span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="#flash-sale" class="btc-surface quick-card is-coral tilt">
+          <img src="/images/flash-sale.svg" alt="" /> <span><strong>Flash Sale</strong><small>Ưu đãi theo giờ</small></span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="/pages/account/orders.html" class="btc-surface quick-card is-blue tilt">
+          <img src="/images/don-hang.svg" alt="" /> <span><strong>Đơn hàng</strong><small>Theo dõi từng đơn</small></span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="/pages/account/balance.html" class="btc-surface quick-card is-green tilt">
+          <img src="/images/so-du.svg" alt="" /> <span><strong>Số dư</strong><small>Tiền chờ và tiền rút được</small></span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </section>
+
+      <!-- ==================== ƯU ĐÃI ==================== -->
+      <!-- Dữ liệu mẫu: mức giảm và mã MAU01 đều là số đặt ra để xem thử, chưa có ưu đãi thật -->
+      <section id="uu-dai" aria-labelledby="offers-title" class="btc-surface panel relative" data-reveal>
+        <span id="ma-giam-gia" class="absolute top-0"></span>
+        <span id="flash-sale" class="absolute top-0"></span>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h2 id="offers-title" class="text-section">Ưu đãi hôm nay</h2>
+            <span class="badge-demo">Dữ liệu mẫu</span>
+          </div>
+          <div class="flex gap-2">
+            <button id="offer-prev" type="button" class="button-round" aria-label="Ưu đãi trước"><i data-lucide="chevron-left"></i></button>
+            <button id="offer-next" type="button" class="button-round" aria-label="Ưu đãi tiếp theo"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div role="group" aria-label="Lọc ưu đãi" class="mt-4 flex flex-wrap gap-2">
+          <button type="button" class="filter-button" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="filter-button" data-filter="voucher" aria-pressed="false">Mã giảm giá</button>
+          <button type="button" class="filter-button" data-filter="flash" aria-pressed="false">Flash Sale</button>
+        </div>
+
+        <div id="offer-list" class="offer-list" tabindex="0" role="region" aria-label="Danh sách ưu đãi">
+          <article class="offer ticket" data-kind="voucher">
+            <div class="ticket-stub">
+              <img src="/images/ma-giam-gia.svg" alt="" />
+              <span>Giảm</span>
+              <strong>10%</strong>
+            </div>
+            <div class="ticket-body">
+              <h3>Mã mẫu ngành thời trang</h3>
+              <p class="ticket-code">MAU01</p>
+              <div class="ticket-foot">
+                <p class="offer-status"><i data-lucide="circle-check" class="size-4"></i> Còn hạn</p>
+                <button type="button" class="button-line" data-copy="MAU01"><i data-lucide="copy" class="size-4"></i> Sao chép</button>
+              </div>
+            </div>
+          </article>
+          <article class="offer ticket" data-kind="flash">
+            <div class="ticket-stub">
+              <img src="/images/flash-sale.svg" alt="" />
+              <span>Giá sốc</span>
+              <strong>20%</strong>
+            </div>
+            <div class="ticket-body">
+              <h3>Khung giờ mẫu đồ điện tử</h3>
+              <p class="offer-note">Giờ bắt đầu hiện khi có dữ liệu.</p>
+              <div class="ticket-foot">
+                <p class="offer-status"><i data-lucide="circle-check" class="size-4"></i> Còn hạn</p>
+                <button type="button" class="button-line" data-notice="Đây là ưu đãi mẫu, chưa có điều kiện thật để xem.">Xem ưu đãi</button>
+              </div>
+            </div>
+          </article>
+          <article class="offer ticket" data-kind="voucher">
+            <div class="ticket-stub">
+              <img src="/images/ma-giam-gia.svg" alt="" />
+              <span>Giảm</span>
+              <strong>15%</strong>
+            </div>
+            <div class="ticket-body">
+              <h3>Mã mẫu đồ gia dụng</h3>
+              <p class="ticket-code">MAU02</p>
+              <div class="ticket-foot">
+                <p class="offer-status"><i data-lucide="circle-check" class="size-4"></i> Còn hạn</p>
+                <button type="button" class="button-line" data-copy="MAU02"><i data-lucide="copy" class="size-4"></i> Sao chép</button>
+              </div>
+            </div>
+          </article>
+          <article class="offer ticket is-expired" data-kind="flash">
+            <div class="ticket-stub">
+              <img src="/images/flash-sale.svg" alt="" />
+              <span>Giá sốc</span>
+              <strong>20%</strong>
+            </div>
+            <div class="ticket-body">
+              <h3>Khung giờ mẫu làm đẹp</h3>
+              <p class="offer-note">Giờ bắt đầu hiện khi có dữ liệu.</p>
+              <div class="ticket-foot">
+                <p class="offer-status"><i data-lucide="circle-x" class="size-4"></i> Hết hạn</p>
+                <button type="button" class="button-line" disabled>Đã hết</button>
+              </div>
+            </div>
+          </article>
+          <article class="offer ticket is-expired" data-kind="voucher">
+            <div class="ticket-stub">
+              <img src="/images/ma-giam-gia.svg" alt="" />
+              <span>Giảm</span>
+              <strong>10%</strong>
+            </div>
+            <div class="ticket-body">
+              <h3>Mã mẫu mẹ và bé</h3>
+              <p class="ticket-code">MAU03</p>
+              <div class="ticket-foot">
+                <p class="offer-status"><i data-lucide="circle-x" class="size-4"></i> Hết hạn</p>
+                <button type="button" class="button-line" disabled>Đã hết</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== CÁCH NHẬN HOÀN TIỀN ==================== -->
+      <section id="cach-hoat-dong" aria-labelledby="how-title" class="btc-surface panel" data-reveal>
+        <h2 id="how-title" class="text-section lg:text-center">Cách nhận hoàn tiền</h2>
+        <div id="journey" class="journey">
+          <!-- Đường nối và chiếc túi đi dọc theo, chỉ hiện trên màn hình rộng -->
+          <div class="journey-line" aria-hidden="true"><span></span></div>
+          <img class="journey-bag" src="/images/tui.svg" alt="" />
+          <ol class="journey-steps">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div><h3>Dán Link sản phẩm</h3><p>BuyToCash kiểm tra trang bán có được hỗ trợ hay không.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div><h3>Đăng nhập và mở trang bán</h3><p>Đơn mua được gắn với tài khoản của bạn.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div><h3>Mua hàng như bình thường</h3><p>Bạn đặt hàng và thanh toán trực tiếp trên sàn.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">4</span>
+            <div><h3>Nhận tiền hoàn</h3><p>Tiền vào số dư sau khi đối tác xác nhận hoa hồng.</p></div>
+          </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== VÌ SAO CHỌN BUYTOCASH ==================== -->
+      <!-- 60% và 5% là mức dự kiến. 60% phải trùng CUSTOMER_SHARE trong demo-store.js. Thay bằng số thật khi đã chốt chính sách, xem docs/3-Business-Spec.md -->
+      <section id="vi-sao" aria-labelledby="why-title" class="py-4 lg:py-6" data-reveal>
+        <div class="flex flex-wrap items-center gap-3 lg:justify-center">
+          <h2 id="why-title" class="text-section">Vì sao nên mua qua BuyToCash?</h2>
+          <span class="badge-demo">Số liệu mẫu</span>
+        </div>
+
+        <div class="why-grid">
+          <article class="btc-surface why-card why-main">
+            <h3>Hoa hồng được chia lại cho bạn</h3>
+            <p>Khi bạn mua qua Link, sàn trả hoa hồng cho BuyToCash. Khi đơn được xác nhận, một phần khoản đó về số dư của bạn.</p>
+            <div class="share">
+              <img src="/images/tui.svg" alt="" class="share-bag" />
+              <p class="share-label">Hoa hồng sàn trả</p>
+              <div class="share-bar">
+                <span class="share-you">Bạn nhận <strong>60%</strong></span>
+                <span class="share-rest">Phần còn lại</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="btc-surface why-card why-wide">
+            <div>
+              <h3>Đơn tự ghi nhận</h3>
+              <p>Đối tác gửi thông tin đơn về, đơn hiện trong mục Đơn hàng. Bạn không cần chụp hóa đơn.</p>
+            </div>
+            <div class="why-order" aria-hidden="true">
+              <img src="/images/don-hang.svg" alt="" />
+              <p><strong>Đơn hàng mẫu</strong><span class="text-info">Đang ghi nhận</span></p>
+            </div>
+          </article>
+
+          <article class="btc-surface why-card">
+            <img src="/images/so-du.svg" alt="" class="size-16" />
+            <h3>Rút tiền về tài khoản</h3>
+            <p>Đơn được xác nhận thì tiền vào số dư. Mức rút tối thiểu dự kiến là 50.000đ.</p>
+          </article>
+
+          <article class="btc-surface why-card">
+            <img src="/images/qua.svg" alt="" class="size-16" />
+            <h3>Rủ bạn bè, thêm thưởng</h3>
+            <p>Bạn bè mua có hoàn tiền, bạn nhận thêm 5% hoa hồng. Chương trình đang được chuẩn bị.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TRẠNG THÁI ĐƠN + CÂU HỎI ==================== -->
+      <div class="grid gap-4 lg:grid-cols-[2fr_3fr] lg:gap-6">
+        <section aria-labelledby="status-title" class="btc-surface panel flex flex-col" data-reveal>
+          <h2 id="status-title" class="text-section">Trạng thái đơn hoàn tiền</h2>
+          <!-- Đơn bình thường đi qua 3 trạng thái nối tiếp -->
+          <ol class="status-list">
+            <li class="status">
+              <span class="status-icon bg-info-surface text-info"><i data-lucide="loader-circle"></i></span>
+              <div><h3 class="text-info">Đang ghi nhận</h3><p>Hệ thống đang chờ thông tin đơn từ đối tác.</p></div>
+            </li>
+            <li class="status">
+              <span class="status-icon bg-warning-surface text-warning"><i data-lucide="clock"></i></span>
+              <div><h3 class="text-warning">Chờ xác nhận</h3><p>Đã thấy đơn, tiền hoàn chưa thể rút.</p></div>
+            </li>
+            <li class="status">
+              <span class="status-icon bg-success-surface text-success"><i data-lucide="circle-check"></i></span>
+              <div><h3 class="text-success">Đã xác nhận</h3><p>Hoa hồng đã chốt, tiền được cộng vào số dư.</p></div>
+              <img src="/images/tui.svg" alt="" class="status-bag" />
+            </li>
+          </ol>
+          <!-- Trường hợp đơn bị rớt, tách riêng -->
+          <div class="status status-failed">
+            <span class="status-icon bg-white text-danger"><i data-lucide="circle-x"></i></span>
+            <div><h3 class="text-danger">Hủy hoặc từ chối</h3><p>Đơn bị hủy, hoàn trả hoặc không đủ điều kiện.</p></div>
+            <img src="/images/tui-buon.svg" alt="" class="status-bag" />
+          </div>
+        </section>
+
+        <section id="ho-tro" aria-labelledby="faq-title" class="btc-surface panel" data-reveal>
+          <h2 id="faq-title" class="text-section">Câu hỏi thường gặp</h2>
+          <div class="mt-2 divide-y divide-border">
+            <details class="faq" name="faq" open>
+              <summary>Mức hoàn dự kiến có phải số tiền tôi chắc chắn nhận được không? <i data-lucide="chevron-down"></i></summary>
+              <p>Không. Đó là mức ước tính. Số tiền cuối cùng phụ thuộc vào hoa hồng mà đối tác xác nhận cho đơn của bạn.</p>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Tôi có cần tài khoản để kiểm tra Link không? <i data-lucide="chevron-down"></i></summary>
+              <p>Không. Bạn chỉ cần đăng nhập khi muốn mở trang bán, để đơn mua được gắn với đúng tài khoản.</p>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Nếu tôi hủy đơn hoặc trả hàng thì sao? <i data-lucide="chevron-down"></i></summary>
+              <p>Đơn hủy hoặc hoàn trả sẽ không được cộng tiền. Trạng thái của đơn sẽ được cập nhật để bạn theo dõi.</p>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Bao lâu thì rút được tiền? <i data-lucide="chevron-down"></i></summary>
+              <p>Đơn được xác nhận và số dư đủ mức tối thiểu, dự kiến 50.000đ, là bạn gửi yêu cầu rút được. Thời gian đối soát và chuyển tiền sẽ được công bố khi chính sách được chốt.</p>
+            </details>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+            <p class="text-small text-muted">Đơn đã mua nhưng chưa thấy ghi nhận?</p>
+            <a href="/pages/info/contact.html?topic=order" class="button-soft"><i data-lucide="life-buoy"></i> Báo đơn chưa ghi nhận</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Hộp thoại cách lấy Link, mở bằng nút có data-dialog="link-guide" -->
+<dialog id="link-guide" class="dialog" aria-labelledby="link-guide-title">
+  <div class="flex items-start justify-between gap-4">
+    <h2 id="link-guide-title" class="text-section">Cách lấy Link sản phẩm</h2>
+    <button type="button" class="grid size-11 shrink-0 place-items-center text-muted hover:text-text" aria-label="Đóng hướng dẫn" data-close><i data-lucide="x"></i></button>
+  </div>
+  <ol class="mt-4 grid auto-rows-fr">
+    <li class="step"><span class="step-number" aria-hidden="true">1</span><div><h3>Mở sản phẩm bạn muốn mua</h3><p>Dùng ứng dụng hoặc trang web của sàn đều được.</p></div></li>
+    <li class="step"><span class="step-number" aria-hidden="true">2</span><div><h3>Sao chép Link</h3><p>Trên điện thoại, bấm Chia sẻ rồi chọn Sao chép liên kết. Trên máy tính, sao chép địa chỉ ở thanh trình duyệt.</p></div></li>
+    <li class="step"><span class="step-number" aria-hidden="true">3</span><div><h3>Quay lại đây và dán</h3><p>Bấm nút dán màu vàng trong ô nhập, BuyToCash sẽ kiểm tra ngay.</p></div></li>
+  </ol>
+  <button type="button" class="btc-button-primary button-main mt-2" data-close>Đã hiểu</button>
+</dialog>
+
+
+    <!-- Chân trang, dùng chung cho mọi trang. Kiểu dáng nằm ở assets/css/footer.css -->
+<footer class="footer">
+  <div class="page">
+    <!-- Thẻ mời kiểm tra Link, nằm đè lên mép trên chân trang -->
+    <section class="footer-cta" aria-labelledby="footer-cta-title">
+      <img src="/images/tui.svg" alt="" class="footer-bag" />
+      <div class="footer-cta-text">
+        <h2 id="footer-cta-title">Sắp mua gì đó hả?</h2>
+        <p>Dán Link vào đây trước, xem có được hoàn tiền không đã.</p>
+      </div>
+      <a href="/#banner" class="footer-button">Kiểm tra Link <i data-lucide="arrow-right"></i></a>
+    </section>
+
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="/" class="footer-name">Buy<span>To</span>Cash</a>
+        <p>Nền tảng mua sắm hoàn tiền cho người tiêu dùng Việt Nam. Website đang trong giai đoạn thiết kế.</p>
+      </div>
+
+      <nav aria-labelledby="footer-shop">
+        <h2 id="footer-shop">Mua sắm</h2>
+        <ul>
+          <li><a href="/#banner">Kiểm tra Link</a></li>
+          <li><a href="/pages/account/create-link.html">Tạo Link hoàn tiền</a></li>
+          <li><a href="/#ma-giam-gia">Mã giảm giá</a></li>
+          <li><a href="/#flash-sale">Flash Sale</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-learn">
+        <h2 id="footer-learn">Tìm hiểu</h2>
+        <ul>
+          <li><a href="/pages/info/guide.html">Hướng dẫn hoàn tiền</a></li>
+          <li><a href="/pages/info/about.html">Giới thiệu</a></li>
+          <li><a href="/#ho-tro">Câu hỏi thường gặp</a></li>
+          <li><a href="/pages/info/contact.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-account">
+        <h2 id="footer-account">Tài khoản</h2>
+        <ul>
+          <li><a href="/pages/account/orders.html">Đơn hàng</a></li>
+          <li><a href="/pages/account/balance.html">Số dư</a></li>
+          <li><a href="/pages/info/contact.html?topic=order">Báo đơn chưa ghi nhận</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>BuyToCash nhận hoa hồng từ đối tác khi bạn mua qua Link. Giá và chính sách bán hàng do sàn quyết định.</p>
+      <ul>
+        <li><a href="/pages/legal/terms.html">Điều khoản</a></li>
+        <li><a href="/pages/legal/privacy.html">Bảo mật</a></li>
+        <!-- Lối vào để xem thử, bỏ khi đưa lên mạng thật -->
+        <li><a href="/pages/admin/">Quản trị mẫu</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- Menu dưới màn hình điện thoại, dùng chung cho mọi trang -->
+<nav aria-label="Điều hướng nhanh" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t border-border bg-surface px-2 pt-1 pb-[calc(4px+env(safe-area-inset-bottom))] sm:hidden">
+  <a href="/" class="tab-link"><i data-lucide="house"></i> Trang chủ</a>
+  <a href="/pages/account/orders.html" class="tab-link"><i data-lucide="package"></i> Đơn hàng</a>
+  <a href="/pages/account/balance.html" class="tab-link"><i data-lucide="wallet"></i> Số dư</a>
+  <a href="/pages/info/guide.html" class="tab-link"><i data-lucide="circle-question-mark"></i> Hướng dẫn</a>
+</nav>
+
+
+    <!-- Các phần phụ trang nào cũng cần: thông báo, nút về đầu trang, hình trang trí nền -->
+
+<!-- Thông báo -->
+<div role="status" class="pointer-events-none fixed inset-x-4 bottom-[calc(88px+env(safe-area-inset-bottom))] z-50 flex justify-center sm:bottom-6">
+  <div id="notice" class="pointer-events-auto flex max-w-md items-center gap-3 rounded-input border border-border bg-white py-1 pr-1 pl-4 text-small shadow-hover" hidden>
+    <i data-lucide="info" class="text-info"></i>
+    <p id="notice-text" class="py-2"></p>
+    <button id="notice-close" type="button" aria-label="Đóng thông báo" class="grid size-11 shrink-0 place-items-center text-muted hover:text-text"><i data-lucide="x" class="size-4"></i></button>
+  </div>
+</div>
+
+<!-- Nút về đầu trang, vòng tròn cho biết đã đọc tới đâu -->
+<button id="back-to-top" type="button" class="back-to-top" aria-label="Về đầu trang" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><circle cx="24" cy="24" r="21" pathLength="1" class="back-to-top-ring" /></svg>
+  <i data-lucide="arrow-up"></i>
+</button>
+
+<!-- Đồng xu và ngôi sao hai bên, chỉ hiện trên màn hình rộng, trôi theo khi cuộn.
+     x: cách mép trái nội dung, y: độ cao, drift: quãng đường trôi -->
+<div class="decor" aria-hidden="true">
+  <img src="/images/xu.svg" alt="" style="--x: -62px; --y: 18%; --size: 34px; --drift: -90px" />
+  <img src="/images/sao.svg" alt="" style="--x: -48px; --y: 52%; --size: 24px; --drift: 120px" />
+  <img src="/images/xu.svg" alt="" style="--x: -150px; --y: 72%; --size: 44px; --drift: -160px" />
+  <img src="/images/sao.svg" alt="" style="--x: -230px; --y: 28%; --size: 34px; --drift: 90px" />
+  <img src="/images/sao.svg" alt="" style="--x: 1306px; --y: 24%; --size: 28px; --drift: 110px" />
+  <img src="/images/xu.svg" alt="" style="--x: 1300px; --y: 64%; --size: 36px; --drift: -120px" />
+  <img src="/images/xu.svg" alt="" style="--x: 1400px; --y: 40%; --size: 46px; --drift: 150px" />
+  <img src="/images/sao.svg" alt="" style="--x: 1480px; --y: 80%; --size: 30px; --drift: -100px" />
+</div>
+
+  </body>
+</html>

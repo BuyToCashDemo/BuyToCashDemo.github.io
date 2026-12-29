@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Gửi câu hỏi, báo đơn chưa ghi nhận hoặc vấn đề rút tiền." />
+    <title>Liên hệ và hỗ trợ | BuyToCash</title>
+    <link rel="icon" href="/images/favicon.svg" />
+    <script type="module" crossorigin src="/assets/contact-CXbLoe96.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/app-CSXglF5W.js">
+    <link rel="modulepreload" crossorigin href="/assets/form-error-CtGcP8zW.js">
+    <link rel="stylesheet" crossorigin href="/assets/app-CCws3jJM.css">
+  </head>
+
+  <body class="pb-[calc(80px+env(safe-area-inset-bottom))] antialiased sm:pb-0">
+    <!-- Đầu trang, dùng chung cho mọi trang -->
+<header class="sticky top-0 z-40 border-b border-border bg-surface">
+  <div class="page flex h-16 items-center justify-between gap-2 lg:h-[72px]">
+    <!-- Chữ tạm thời, chờ logo chính thức -->
+    <a href="/" class="flex min-h-11 items-center font-display text-[26px] font-extrabold">Buy<span class="text-action">To</span>Cash</a>
+
+    <!-- Chỉ để các trang riêng. Ô dán Link, Mã giảm giá, Flash Sale nằm trong trang chủ, Rút tiền nằm trong Số dư nên không đưa lên đây -->
+    <nav aria-label="Điều hướng chính" class="hidden sm:flex lg:gap-1">
+      <a href="/" class="nav-link">Trang chủ</a>
+      <a href="/pages/account/orders.html" class="nav-link">Đơn hàng</a>
+      <a href="/pages/account/balance.html" class="nav-link">Số dư</a>
+      <a href="/pages/info/guide.html" class="nav-link">Hướng dẫn</a>
+    </nav>
+
+    <a id="header-account" href="/pages/auth/login.html" class="button-soft min-w-11 max-lg:px-0" aria-label="Đăng nhập">
+      <i data-lucide="user-round"></i> <span class="hidden lg:inline">Đăng nhập</span>
+    </a>
+    <!-- Thay cho nút Đăng nhập khi đã vào tài khoản -->
+    <details id="account-menu" class="account-menu" hidden>
+      <summary><span class="account-avatar" data-account="letter" aria-hidden="true"></span> <span class="max-w-36 truncate text-small font-semibold max-lg:sr-only" data-account="name"></span> <i data-lucide="chevron-down"></i></summary>
+      <div class="account-menu-list">
+        <div class="account-menu-head">
+          <span class="account-avatar" data-account="letter" aria-hidden="true"></span>
+          <p class="min-w-0"><strong class="block truncate font-semibold" data-account="name"></strong> <span class="text-caption text-muted">Rút được <span class="font-semibold text-success" data-account="balance"></span></span></p>
+        </div>
+        <a href="/pages/account/profile.html"><i data-lucide="user-round"></i> Thông tin cá nhân</a>
+        <a href="/pages/account/notifications.html"><i data-lucide="bell"></i> Thông báo</a>
+        <a href="/pages/account/create-link.html"><i data-lucide="link-2"></i> Link đã tạo</a>
+        <a href="/pages/account/withdraw.html"><i data-lucide="banknote"></i> Rút tiền</a>
+        <a href="/pages/account/balance.html#lich-su"><i data-lucide="arrow-left-right"></i> Biến động số dư</a>
+        <a href="/pages/info/contact.html"><i data-lucide="life-buoy"></i> Hỗ trợ</a>
+        <button id="sign-out" type="button"><i data-lucide="log-out"></i> Đăng xuất</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+    <main class="page space-y-6 py-4 sm:py-6 lg:space-y-8">
+      <div class="page-hero is-blue">
+        <div>
+          <h1>Cần giúp gì, nói mình nghe</h1>
+          <p>Đơn bị thiếu, chưa rút được tiền hay chỉ muốn hỏi một câu.</p>
+        </div>
+        <div class="page-hero-art" aria-hidden="true"><img src="/images/ho-tro.svg" alt="" /><img src="/images/xu.svg" alt="" /><img src="/images/sao.svg" alt="" /></div>
+      </div>
+
+      <div class="grid items-start gap-4 lg:grid-cols-[3fr_2fr] lg:gap-6">
+        <section class="btc-surface panel lg:p-8" aria-labelledby="form-title">
+          <h2 id="form-title" class="text-section">Gửi yêu cầu hỗ trợ</h2>
+          <form id="contact-form" method="post" class="mt-4 space-y-5" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2 sm:gap-4">
+              <div class="field">
+                <label for="topic">Bạn cần hỗ trợ về</label>
+                <select id="topic" class="btc-input">
+                  <option value="order">Đơn chưa ghi nhận</option>
+                  <option value="withdraw">Rút tiền</option>
+                  <option value="account">Tài khoản</option>
+                  <option value="other" selected>Chuyện khác</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="email">Email nhận trả lời</label>
+                <div class="field-box"><i data-lucide="mail"></i><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ban@example.com" aria-describedby="email-error" class="btc-input" /></div>
+                <p id="email-error" class="field-error" hidden></p>
+              </div>
+            </div>
+            <div id="order-box" class="grid gap-5 rounded-input bg-info-surface p-4 sm:grid-cols-2 sm:gap-4" hidden>
+              <div class="field"><label for="order-code">Mã đơn trên sàn</label><div class="field-box"><i data-lucide="package"></i><input id="order-code" autocomplete="off" maxlength="40" class="btc-input" /></div></div>
+              <div class="field"><label for="order-date">Ngày mua</label><div class="field-box"><i data-lucide="clock"></i><input id="order-date" type="date" class="btc-input" /></div></div>
+            </div>
+            <div class="field">
+              <label for="message">Nội dung</label>
+              <textarea id="message" maxlength="1000" placeholder="Kể ngắn gọn chuyện đang gặp" aria-describedby="message-error" class="btc-input"></textarea>
+              <p id="message-error" class="field-error" hidden></p>
+            </div>
+            <button type="submit" class="btc-button-primary button-main sm:w-fit sm:px-10"><i data-lucide="send"></i> Gửi yêu cầu</button>
+            <div role="status"><p id="contact-result" class="flex gap-2 rounded-input bg-info-surface p-3 text-small text-info" hidden><i data-lucide="info"></i> <span>Biểu mẫu chạy đúng rồi, nhưng đây là bản xem thử nên nội dung chưa được gửi tới ai.</span></p></div>
+          </form>
+        </section>
+
+        <div class="space-y-4 lg:space-y-6">
+          <section class="rounded-card bg-warning-surface p-5 sm:p-7" aria-labelledby="first-title">
+            <h2 id="first-title" class="text-section">Thử xem chỗ này trước</h2>
+            <ul class="mt-2">
+              <li><a href="/pages/info/guide.html" class="text-link">Cách nhận hoàn tiền từng bước</a></li>
+              <li><a href="/pages/account/orders.html" class="text-link">Trạng thái đơn của bạn</a></li>
+              <li><a href="/#ho-tro" class="text-link">Câu hỏi thường gặp</a></li>
+            </ul>
+          </section>
+          <section class="btc-surface panel" aria-labelledby="info-title">
+            <h2 id="info-title" class="text-section">Thông tin liên hệ</h2>
+            <dl class="result-rows">
+              <div><dt>Email hỗ trợ</dt><dd>Chưa công bố</dd></div>
+              <div><dt>Điện thoại</dt><dd>Chưa công bố</dd></div>
+              <div><dt>Đơn vị vận hành</dt><dd>Chưa công bố</dd></div>
+            </dl>
+            <p class="text-small text-muted">Thông tin chính thức sẽ được ghi ở đây trước khi trang mở cho người dùng thật.</p>
+          </section>
+          <p class="flex gap-3 px-1 text-small"><i data-lucide="shield-check" class="text-action"></i> <span>Không gửi mật khẩu hay mã OTP cho bất kỳ ai, kể cả người tự nhận là BuyToCash.</span></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chân trang, dùng chung cho mọi trang. Kiểu dáng nằm ở assets/css/footer.css -->
+<footer class="footer">
+  <div class="page">
+    <!-- Thẻ mời kiểm tra Link, nằm đè lên mép trên chân trang -->
+    <section class="footer-cta" aria-labelledby="footer-cta-title">
+      <img src="/images/tui.svg" alt="" class="footer-bag" />
+      <div class="footer-cta-text">
+        <h2 id="footer-cta-title">Sắp mua gì đó hả?</h2>
+        <p>Dán Link vào đây trước, xem có được hoàn tiền không đã.</p>
+      </div>
+      <a href="/#banner" class="footer-button">Kiểm tra Link <i data-lucide="arrow-right"></i></a>
+    </section>
+
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="/" class="footer-name">Buy<span>To</span>Cash</a>
+        <p>Nền tảng mua sắm hoàn tiền cho người tiêu dùng Việt Nam. Website đang trong giai đoạn thiết kế.</p>
+      </div>
+
+      <nav aria-labelledby="footer-shop">
+        <h2 id="footer-shop">Mua sắm</h2>
+        <ul>
+          <li><a href="/#banner">Kiểm tra Link</a></li>
+          <li><a href="/pages/account/create-link.html">Tạo Link hoàn tiền</a></li>
+          <li><a href="/#ma-giam-gia">Mã giảm giá</a></li>
+          <li><a href="/#flash-sale">Flash Sale</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-learn">
+        <h2 id="footer-learn">Tìm hiểu</h2>
+        <ul>
+          <li><a href="/pages/info/guide.html">Hướng dẫn hoàn tiền</a></li>
+          <li><a href="/pages/info/about.html">Giới thiệu</a></li>
+          <li><a href="/#ho-tro">Câu hỏi thường gặp</a></li>
+          <li><a href="/pages/info/contact.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-account">
+        <h2 id="footer-account">Tài khoản</h2>
+        <ul>
+          <li><a href="/pages/account/orders.html">Đơn hàng</a></li>
+          <li><a href="/pages/account/balance.html">Số dư</a></li>
+          <li><a href="/pages/info/contact.html?topic=order">Báo đơn chưa ghi nhận</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>BuyToCash nhận hoa hồng từ đối tác khi bạn mua qua Link. Giá và chính sách bán hàng do sàn quyết định.</p>
+      <ul>
+        <li><a href="/pages/legal/terms.html">Điều khoản</a></li>
+        <li><a href="/pages/legal/privacy.html">Bảo mật</a></li>
+        <!-- Lối vào để xem thử, bỏ khi đưa lên mạng thật -->
+        <li><a href="/pages/admin/">Quản trị mẫu</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- Menu dưới màn hình điện thoại, dùng chung cho mọi trang -->
+<nav aria-label="Điều hướng nhanh" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t border-border bg-surface px-2 pt-1 pb-[calc(4px+env(safe-area-inset-bottom))] sm:hidden">
+  <a href="/" class="tab-link"><i data-lucide="house"></i> Trang chủ</a>
+  <a href="/pages/account/orders.html" class="tab-link"><i data-lucide="package"></i> Đơn hàng</a>
+  <a href="/pages/account/balance.html" class="tab-link"><i data-lucide="wallet"></i> Số dư</a>
+  <a href="/pages/info/guide.html" class="tab-link"><i data-lucide="circle-question-mark"></i> Hướng dẫn</a>
+</nav>
+
+
+    <!-- Các phần phụ trang nào cũng cần: thông báo, nút về đầu trang, hình trang trí nền -->
+
+<!-- Thông báo -->
+<div role="status" class="pointer-events-none fixed inset-x-4 bottom-[calc(88px+env(safe-area-inset-bottom))] z-50 flex justify-center sm:bottom-6">
+  <div id="notice" class="pointer-events-auto flex max-w-md items-center gap-3 rounded-input border border-border bg-white py-1 pr-1 pl-4 text-small shadow-hover" hidden>
+    <i data-lucide="info" class="text-info"></i>
+    <p id="notice-text" class="py-2"></p>
+    <button id="notice-close" type="button" aria-label="Đóng thông báo" class="grid size-11 shrink-0 place-items-center text-muted hover:text-text"><i data-lucide="x" class="size-4"></i></button>
+  </div>
+</div>
+
+<!-- Nút về đầu trang, vòng tròn cho biết đã đọc tới đâu -->
+<button id="back-to-top" type="button" class="back-to-top" aria-label="Về đầu trang" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><circle cx="24" cy="24" r="21" pathLength="1" class="back-to-top-ring" /></svg>
+  <i data-lucide="arrow-up"></i>
+</button>
+
+<!-- Đồng xu và ngôi sao hai bên, chỉ hiện trên màn hình rộng, trôi theo khi cuộn.
+     x: cách mép trái nội dung, y: độ cao, drift: quãng đường trôi -->
+<div class="decor" aria-hidden="true">
+  <img src="/images/xu.svg" alt="" style="--x: -62px; --y: 18%; --size: 34px; --drift: -90px" />
+  <img src="/images/sao.svg" alt="" style="--x: -48px; --y: 52%; --size: 24px; --drift: 120px" />
+  <img src="/images/xu.svg" alt="" style="--x: -150px; --y: 72%; --size: 44px; --drift: -160px" />
+  <img src="/images/sao.svg" alt="" style="--x: -230px; --y: 28%; --size: 34px; --drift: 90px" />
+  <img src="/images/sao.svg" alt="" style="--x: 1306px; --y: 24%; --size: 28px; --drift: 110px" />
+  <img src="/images/xu.svg" alt="" style="--x: 1300px; --y: 64%; --size: 36px; --drift: -120px" />
+  <img src="/images/xu.svg" alt="" style="--x: 1400px; --y: 40%; --size: 46px; --drift: 150px" />
+  <img src="/images/sao.svg" alt="" style="--x: 1480px; --y: 80%; --size: 30px; --drift: -100px" />
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,1 @@
+function e(e,t){let n=document.querySelector(`#${e.id}-error`);n.textContent=t,n.hidden=!t,e.setAttribute(`aria-invalid`,!!t)}function t(t){let n=[...t].filter(([t,n])=>{let r=n();return e(t,r),r});return n[0]?.[0].focus(),!n.length}export{e as n,t};
