@@ -7,10 +7,10 @@
     <meta name="description" content="Dán Link sản phẩm để kiểm tra mức hoàn tiền dự kiến trước khi mua. Bản xem thử giao diện." />
     <title>BuyToCash | Mua sắm hoàn tiền</title>
     <link rel="icon" href="/images/favicon.svg" />
-    <script type="module" crossorigin src="/assets/index-C-8AWOqR.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/app-CSXglF5W.js">
+    <script type="module" crossorigin src="/assets/index-BEaAlF7Y.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/app-Dfbf2M0g.js">
     <link rel="modulepreload" crossorigin href="/assets/product-link-KC0KQDka.js">
-    <link rel="stylesheet" crossorigin href="/assets/app-CCws3jJM.css">
+    <link rel="stylesheet" crossorigin href="/assets/app-xHB7HwO5.css">
   </head>
 
   <body id="trang-chu" class="pb-[calc(80px+env(safe-area-inset-bottom))] antialiased sm:pb-0">
@@ -191,8 +191,9 @@
             <div class="relative">
               <i data-lucide="link-2" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"></i>
               <input id="product-link" type="url" inputmode="url" autocomplete="off" placeholder="Dán Link tại đây" aria-describedby="link-error" class="btc-input w-full pr-14 pl-12 placeholder:text-muted aria-[invalid=true]:border-danger" />
-              <button id="link-paste" type="button" aria-label="Dán Link đã sao chép" title="Dán Link đã sao chép" class="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-small bg-yellow">
-                <i data-lucide="clipboard-paste"></i>
+              <button id="link-paste" type="button" aria-label="Dán Link đã sao chép" title="Dán Link đã sao chép" class="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center">
+                <!-- Ô vàng 36px nằm gọn trong ô nhập, vùng bấm vẫn đủ 44px -->
+                <span class="grid size-9 place-items-center rounded-small bg-yellow"><i data-lucide="clipboard-paste" class="size-5"></i></span>
               </button>
             </div>
             <button id="link-submit" type="submit" class="btc-button-primary button-main mt-4">

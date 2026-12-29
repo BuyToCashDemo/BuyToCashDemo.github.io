@@ -1,1 +1,0 @@
-import{t}from"./app-CSXglF5W.js";import{n,t as e}from"./auth-form-O6vD8w_Y.js";t(),n({checks:{email:e},says:{idle:`Chuyện nhỏ thôi mà!`,email:`Email của bạn là gì ta?`,full:`Đúng rồi, gửi thôi!`,error:`Có chỗ chưa đúng nè!`,done:`Xong rồi đó!`},loading:`Đang gửi`});
